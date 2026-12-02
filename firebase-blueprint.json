@@ -1,0 +1,389 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile storing role, contact phone, and saved PG shortlist IDs.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "role": {
+          "type": "string",
+          "enum": ["tenant", "owner"]
+        },
+        "savedIds": {
+          "type": "array",
+          "description": "Up to 100 shortlisted property IDs."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "email", "role", "savedIds", "createdAt", "updatedAt"]
+    },
+    "PropertyListing": {
+      "title": "PropertyListing",
+      "description": "Bengaluru PG or hostel listing submitted by an owner and reviewed by an admin.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "ownerPhone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "ownerWhatsapp": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "locality": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "address": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+        },
+        "landmark": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "placeId": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "location": {
+          "type": "object",
+          "description": "Verified latitude and longitude coordinates { lat, lng } or null."
+        },
+        "monthlyRent": {
+          "type": "number",
+          "description": "Monthly rent in INR (0 if contact owner to confirm)."
+        },
+        "deposit": {
+          "type": "number",
+          "description": "Security deposit in INR (-1 if not provided)."
+        },
+        "noticePeriod": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "genderPreference": {
+          "type": "string",
+          "enum": ["Boys", "Girls", "Co-living"]
+        },
+        "occupancies": {
+          "type": "array",
+          "description": "Room sharing types offered."
+        },
+        "amenities": {
+          "type": "object",
+          "description": "Map of boolean facility flags (meals, wifi, laundry, ac, powerBackup, housekeeping, cctv, parking, attachedBathroom)."
+        },
+        "availableBeds": {
+          "type": "number",
+          "description": "Available bed count (-1 if contact owner to confirm)."
+        },
+        "totalBeds": {
+          "type": "number",
+          "description": "Total bed count (-1 if not provided)."
+        },
+        "images": {
+          "type": "array",
+          "description": "Genuine listing photo URLs (max 8)."
+        },
+        "imageLabels": {
+          "type": "array",
+          "description": "Optional room/area category labels matching images array (max 8)."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "sourceUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Original public directory or operator source URL for the listing."
+        },
+        "sourceName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Public directory or source attribution label."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["approved", "public", "pending", "rejected", "unpublished"]
+        },
+        "rejectionReason": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "reviewedBy": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "reviewedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "ownerName",
+        "ownerPhone",
+        "ownerWhatsapp",
+        "title",
+        "locality",
+        "address",
+        "landmark",
+        "placeId",
+        "monthlyRent",
+        "deposit",
+        "noticePeriod",
+        "genderPreference",
+        "occupancies",
+        "amenities",
+        "availableBeds",
+        "totalBeds",
+        "images",
+        "description",
+        "sourceUrl",
+        "sourceName",
+        "status",
+        "rejectionReason",
+        "reviewedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PropertyEnquiry": {
+      "title": "PropertyEnquiry",
+      "description": "Tenant visit or room enquiry linked to an approved PG listing.",
+      "type": "object",
+      "properties": {
+        "propertyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "propertyTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "tenantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "tenantName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "tenantPhone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 30
+        },
+        "tenantEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "occupancyPreference": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "moveInDate": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Contacted", "Visit Scheduled", "Closed"]
+        },
+        "internalNotes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "propertyId",
+        "propertyTitle",
+        "ownerId",
+        "tenantId",
+        "tenantName",
+        "tenantPhone",
+        "tenantEmail",
+        "occupancyPreference",
+        "moveInDate",
+        "message",
+        "status",
+        "internalNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ListingReport": {
+      "title": "ListingReport",
+      "description": "User-submitted report for incorrect PG details or suspicious activity.",
+      "type": "object",
+      "properties": {
+        "propertyId": { "type": "string", "maxLength": 128 },
+        "propertyTitle": { "type": "string", "maxLength": 140 },
+        "reporterId": { "type": "string", "maxLength": 128 },
+        "reporterName": { "type": "string", "maxLength": 100 },
+        "reporterEmail": { "type": "string", "maxLength": 160 },
+        "issueType": {
+          "type": "string",
+          "enum": [
+            "Incorrect rent/deposit",
+            "Wrong address/map pin",
+            "Wrong phone number",
+            "Suspected fake or scam listing",
+            "PG permanently closed",
+            "Other"
+          ]
+        },
+        "details": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["Open", "Resolved", "Dismissed"] },
+        "adminNotes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "propertyId",
+        "propertyTitle",
+        "reporterId",
+        "reporterName",
+        "reporterEmail",
+        "issueType",
+        "details",
+        "status",
+        "adminNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OwnershipClaim": {
+      "title": "OwnershipClaim",
+      "description": "Owner request to claim and manage an unclaimed public PG listing.",
+      "type": "object",
+      "properties": {
+        "propertyId": { "type": "string", "maxLength": 128 },
+        "propertyTitle": { "type": "string", "maxLength": 140 },
+        "claimantUid": { "type": "string", "maxLength": 128 },
+        "claimantName": { "type": "string", "maxLength": 100 },
+        "claimantEmail": { "type": "string", "maxLength": 160 },
+        "claimantPhone": { "type": "string", "maxLength": 30 },
+        "verificationNote": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected"] },
+        "adminNotes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "propertyId",
+        "propertyTitle",
+        "claimantUid",
+        "claimantName",
+        "claimantEmail",
+        "claimantPhone",
+        "verificationNote",
+        "status",
+        "adminNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles containing role, phone, and saved property shortlist."
+    },
+    "/properties/{propertyId}": {
+      "schema": { "$ref": "#/entities/PropertyListing" },
+      "description": "PG and hostel listings with moderation status (pending, approved, public, rejected, unpublished)."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/PropertyEnquiry" },
+      "description": "Tenant enquiries scoped to the submitting tenant, listing owner, and admin."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ListingReport" },
+      "description": "Tenant reports for inaccurate PG details or suspicious listings."
+    },
+    "/claims/{claimId}": {
+      "schema": { "$ref": "#/entities/OwnershipClaim" },
+      "description": "Owner claims to take control of unclaimed public PG records."
+    }
+  }
+}
